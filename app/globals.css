@@ -472,3 +472,200 @@
 .shadow-3xl {
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 100px -20px oklch(0.35 0.08 165 / 0.2);
 }
+
+/* Card Stacking Scroll para móvil y tablet */
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes line-draw {
+  from {
+    stroke-dashoffset: 300;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes donut-fill {
+  from {
+    stroke-dashoffset: 251;
+  }
+  to {
+    stroke-dashoffset: var(--donut-offset, 63);
+  }
+}
+
+@keyframes number-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.animate-bar-grow {
+  animation: bar-grow 1s ease-out forwards;
+  transform-origin: bottom;
+}
+
+.animate-line-draw {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: line-draw 2s ease-out forwards;
+}
+
+.animate-donut-fill {
+  stroke-dasharray: 251;
+  stroke-dashoffset: 251;
+  animation: donut-fill 1.5s ease-out forwards;
+}
+
+.animate-number-pulse {
+  animation: number-pulse 2s ease-in-out infinite;
+}
+
+/* Card Stacking Scroll - Mobile & Tablet */
+@media (max-width: 1023px) {
+  .card-stack-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    /* Added padding bottom for scroll space */
+    padding-bottom: 60vh;
+  }
+
+  .card-stack-item {
+    position: sticky;
+    /* Improved sticky positioning with better top values */
+    top: 80px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    will-change: transform;
+  }
+
+  /* Staggered z-index and top values for stacking effect */
+  .card-stack-item:nth-child(1) {
+    z-index: 6;
+    top: 80px;
+  }
+  .card-stack-item:nth-child(2) {
+    z-index: 5;
+    top: 100px;
+  }
+  .card-stack-item:nth-child(3) {
+    z-index: 4;
+    top: 120px;
+  }
+  .card-stack-item:nth-child(4) {
+    z-index: 3;
+    top: 140px;
+  }
+  .card-stack-item:nth-child(5) {
+    z-index: 2;
+    top: 160px;
+  }
+  .card-stack-item:nth-child(6) {
+    z-index: 1;
+    top: 180px;
+  }
+
+  /* Enhanced card styling with better shadow and spacing */
+  .card-stack-item .service-card {
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.12), 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 0;
+    min-height: 280px;
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+
+  /* Scale and shadow on scroll for depth */
+  .card-stack-item:nth-child(1) .service-card {
+    transform: scale(1);
+  }
+  .card-stack-item:nth-child(2) .service-card {
+    transform: scale(0.98);
+  }
+  .card-stack-item:nth-child(3) .service-card {
+    transform: scale(0.96);
+  }
+  .card-stack-item:nth-child(4) .service-card {
+    transform: scale(0.94);
+  }
+  .card-stack-item:nth-child(5) .service-card {
+    transform: scale(0.92);
+  }
+  .card-stack-item:nth-child(6) .service-card {
+    transform: scale(0.9);
+  }
+}
+
+/* Tablet specific adjustments */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .card-stack-container {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .card-stack-item .service-card {
+    min-height: 240px;
+  }
+}
+
+/* Small mobile adjustments */
+@media (max-width: 639px) {
+  .card-stack-item {
+    top: 70px;
+  }
+
+  .card-stack-item:nth-child(1) {
+    top: 70px;
+  }
+  .card-stack-item:nth-child(2) {
+    top: 85px;
+  }
+  .card-stack-item:nth-child(3) {
+    top: 100px;
+  }
+  .card-stack-item:nth-child(4) {
+    top: 115px;
+  }
+  .card-stack-item:nth-child(5) {
+    top: 130px;
+  }
+  .card-stack-item:nth-child(6) {
+    top: 145px;
+  }
+
+  .card-stack-item .service-card {
+    min-height: 260px;
+    padding: 1.5rem;
+  }
+}
+
+/* Desktop: comportamiento normal de grid */
+@media (min-width: 1024px) {
+  .card-stack-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding-bottom: 0;
+  }
+
+  .card-stack-item {
+    position: relative;
+    top: auto;
+    z-index: auto;
+  }
+
+  .card-stack-item .service-card {
+    transform: scale(1);
+    min-height: auto;
+  }
+}
